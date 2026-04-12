@@ -11,6 +11,8 @@ const resourcesData = [
     location: "Online/Remote",
     description: "24/7, free and confidential support for people in distress, prevention and crisis resources.",
     contact: "Call or text 988",
+    call: "988",
+    sms: "988",
     link: "https://988lifeline.org/"
   },
   {
@@ -20,6 +22,8 @@ const resourcesData = [
     location: "Online/Remote",
     description: "Text HOME to 741741 to connect with a volunteer Crisis Counselor 24/7.",
     contact: "Text HOME to 741741",
+    sms: "741741",
+    smsBody: "HOME",
     link: "https://www.crisistextline.org/"
   },
   {
@@ -46,7 +50,7 @@ const resourcesData = [
     category: "Support Groups",
     location: "Iowa City",
     description: "Support groups and education for individuals with mental illness and their families.",
-    contact: "Visit",
+    contact: "Visit:",
     link: "https://namijc.org"
   },
   {
@@ -100,30 +104,38 @@ export default function Resources() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="bg-red-50 p-8 md:p-10 rounded-3xl border border-red-100 mb-20"
       >
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-            <Phone className="w-6 h-6 text-red-600" />
-          </div>
-          <h2 className="text-2xl font-serif text-stone-900">Immediate Help</h2>
-        </div>
-        <p className="text-stone-700 mb-8 text-lg">If you or someone you know is in crisis, please reach out immediately.</p>
-        
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/50">
-            <h3 className="font-bold text-xl text-stone-900 mb-2">988 Suicide & Crisis Lifeline</h3>
-            <p className="text-stone-600 mb-4">Call or text 988 anytime, 24/7. Free and confidential.</p>
-            <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer" className="text-red-600 font-medium hover:underline flex items-center gap-1">
-              Visit Website <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/50">
-            <h3 className="font-bold text-xl text-stone-900 mb-2">Crisis Text Line</h3>
-            <p className="text-stone-600 mb-4">Text HOME to 741741 to connect with a volunteer Crisis Counselor.</p>
-            <a href="https://www.crisistextline.org/" target="_blank" rel="noopener noreferrer" className="text-red-600 font-medium hover:underline flex items-center gap-1">
-              Visit Website <ExternalLink className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
+       <div className="grid md:grid-cols-2 gap-6">
+  {/* 988 Box */}
+  <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/50">
+    <h3 className="font-bold text-xl text-stone-900 mb-2">988 Suicide & Crisis Lifeline</h3>
+    <p className="text-stone-600 mb-4">Call or text 988 anytime, 24/7. Free and confidential.</p>
+    <div className="flex flex-wrap gap-4">
+      <a href="tel:988" className="text-red-600 font-medium hover:underline flex items-center gap-1">
+        <Phone className="w-4 h-4" /> Call 988
+      </a>
+      <a href="sms:988" className="text-red-600 font-medium hover:underline flex items-center gap-1">
+        Text 988
+      </a>
+      <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer" className="text-stone-400 font-medium hover:underline flex items-center gap-1 ml-auto text-sm">
+        Website <ExternalLink className="w-3 h-3" />
+      </a>
+    </div>
+  </div>
+
+  {/* Crisis Text Line Box */}
+  <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100/50">
+    <h3 className="font-bold text-xl text-stone-900 mb-2">Crisis Text Line</h3>
+    <p className="text-stone-600 mb-4">Text HOME to 741741 to connect with a volunteer Counselor.</p>
+    <div className="flex flex-wrap gap-4">
+      <a href="sms:741741?body=HOME" className="text-red-600 font-medium hover:underline flex items-center gap-1">
+        Text HOME to 741741
+      </a>
+      <a href="https://www.crisistextline.org/" target="_blank" rel="noopener noreferrer" className="text-stone-400 font-medium hover:underline flex items-center gap-1 ml-auto text-sm">
+        Website <ExternalLink className="w-3 h-3" />
+      </a>
+    </div>
+  </div>
+</div>
       </motion.div>
 
       {/* Interactive Resource Finder */}
@@ -179,13 +191,34 @@ export default function Resources() {
               <p className="text-stone-600 text-sm mb-6 flex-grow">{resource.description}</p>
               
               <div className="mt-auto pt-4 border-t border-stone-100">
-                <p className="text-stone-900 font-medium text-sm mb-3">{resource.contact}</p>
-                {resource.link !== '#' && (
-                  <a href={resource.link} target="_blank" rel="noopener noreferrer" className="text-primary text-sm font-medium hover:underline flex items-center gap-1">
-                    Visit Website <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
+  {/* If there is a phone number, make it a clickable link */}
+  {resource.tel ? (
+    <a href={`tel:${resource.tel}`} className="block text-stone-900 font-medium text-sm mb-3 hover:text-primary transition-colors flex items-center gap-2">
+      <Phone className="w-3 h-3" /> {resource.contact} {resource.tel}
+    </a>
+  ) : (
+    <p className="text-stone-900 font-medium text-sm mb-3">{resource.contact}</p>
+  )}
+
+  <div className="flex gap-4">
+    {/* Show SMS link if property exists */}
+    {resource.sms && (
+      <a 
+        href={`sms:${resource.sms}${resource.smsBody ? `?body=${encodeURIComponent(resource.smsBody)}` : ''}`} 
+        className="text-primary text-sm font-medium hover:underline flex items-center gap-1"
+      >
+        Send Text
+      </a>
+    )}
+
+    {/* Show Website link if property exists */}
+    {resource.link && resource.link !== '#' && (
+      <a href={resource.link} target="_blank" rel="noopener noreferrer" className="text-primary text-sm font-medium hover:underline flex items-center gap-1">
+        Visit Website <ExternalLink className="w-3 h-3" />
+      </a>
+    )}
+  </div>
+</div>
             </div>
           ))}
           
