@@ -28,7 +28,8 @@ const resourcesData = [
     category: "Counseling Services",
     location: "Iowa City",
     description: "Confidential mental health services for enrolled students.",
-    tel: "319-335-7294"
+    contact: "Call",
+    phone: "319-335-7294"
   },
   {
     id: 4,
@@ -36,7 +37,8 @@ const resourcesData = [
     category: "Crisis Support",
     location: "Iowa City",
     description: "Local crisis intervention, food bank, and basic needs support.",
-    tel: "1-855-325-4296"
+    contact: "Call",
+    phone: "1-855-325-4296"
   },
   {
     id: 5,
@@ -44,6 +46,7 @@ const resourcesData = [
     category: "Support Groups",
     location: "Iowa City",
     description: "Support groups and education for individuals with mental illness and their families.",
+    contact: "Visit",
     link: "https://namijc.org"
   },
   {
