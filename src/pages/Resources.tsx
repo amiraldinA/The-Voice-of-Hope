@@ -28,8 +28,8 @@ const resourcesData = [
     category: "Counseling Services",
     location: "Iowa City",
     description: "Confidential mental health services for enrolled students.",
-    contact: "Call",
-    phone: "319-335-7294"
+    contact: "Call:",
+    tel: "+13193357294"
   },
   {
     id: 4,
@@ -37,8 +37,8 @@ const resourcesData = [
     category: "Crisis Support",
     location: "Iowa City",
     description: "Local crisis intervention, food bank, and basic needs support.",
-    contact: "Call",
-    phone: "1-855-325-4296"
+    contact: "Call:",
+    tel: "+18553254296"
   },
   {
     id: 5,
