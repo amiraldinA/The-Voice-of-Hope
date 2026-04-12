@@ -46,7 +46,6 @@ const resourcesData = [
     category: "Support Groups",
     location: "Iowa City",
     description: "Support groups and education for individuals with mental illness and their families.",
-    contact: "namijc.org",
     link: "https://namijc.org"
   },
   {
