@@ -192,13 +192,14 @@ export default function Resources() {
               
               <div className="mt-auto pt-4 border-t border-stone-100">
   {/* If there is a phone number, make it a clickable link */}
-  {resource.tel ? (
-    <a href={`tel:${resource.tel}`} className="block text-stone-900 font-medium text-sm mb-3 hover:text-primary transition-colors flex items-center gap-2">
-      <Phone className="w-3 h-3" /> {resource.contact} {resource.tel}
-    </a>
-  ) : (
-    <p className="text-stone-900 font-medium text-sm mb-3">{resource.contact}</p>
-  )}
+  {/* Inside your .map() loop */}
+{resource.tel ? (
+  <a href={`tel:${resource.tel}`} className="block text-stone-900 font-medium text-sm mb-3 hover:text-primary transition-colors flex items-center gap-2">
+    <Phone className="w-3 h-3" /> {resource.contact === "Call:" ? `Call ${resource.tel}` : resource.contact}
+  </a>
+) : (
+  <p className="text-stone-900 font-medium text-sm mb-3">{resource.contact}</p>
+)}
 
   <div className="flex gap-4">
     {/* Show SMS link if property exists */}
