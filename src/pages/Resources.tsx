@@ -11,7 +11,7 @@ const resourcesData = [
     location: "Online/Remote",
     description: "24/7, free and confidential support for people in distress, prevention and crisis resources.",
     contact: "Call or text 988",
-    call: "988",
+    tel: "988",
     sms: "988",
     link: "https://988lifeline.org/"
   },
