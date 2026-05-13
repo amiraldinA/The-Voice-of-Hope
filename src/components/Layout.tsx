@@ -51,6 +51,7 @@ export default function Layout() {
                   {link.name}
                 </Link>
               ))}
+            </nav>  
             {/* Actions Nav */}
             <nav className="hidden md:flex items-center gap-4">
               <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full px-6">
