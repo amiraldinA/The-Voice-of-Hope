@@ -27,8 +27,13 @@ export default function Layout() {
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 group">
-              <div className="p-2 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
-                <Heart className="w-6 h-6 text-primary" />
+              <div className="w-10 h-10 overflow-hidden relative flex items-center justify-center">
+                <img src="/Logo.png" alt="The Voice of Hope Logo" className="w-full h-full object-contain" onError={(e) => {
+                  // Fallback to Heart icon if logo is not uploaded to public yet
+                  e.currentTarget.style.display = 'none';
+                  e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                }}/>
+                <Heart className="w-6 h-6 text-primary hidden" />
               </div>
               <span className="font-serif text-xl font-semibold text-stone-900">The Voice of Hope</span>
             </Link>
@@ -46,7 +51,12 @@ export default function Layout() {
                   {link.name}
                 </Link>
               ))}
-              <Button asChild className="bg-primary hover:bg-primary/90 text-white rounded-full px-6">
+            {/* Actions Nav */}
+            <nav className="hidden md:flex items-center gap-4">
+              <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full px-6">
+                <Link to="/donate">Donate</Link>
+              </Button>
+              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6">
                 <Link to="/contact">Find Support</Link>
               </Button>
             </nav>
@@ -85,9 +95,14 @@ export default function Layout() {
                     {link.name}
                   </Link>
                 ))}
-                <Button asChild className="w-full mt-4 bg-primary hover:bg-primary/90 text-white rounded-full">
-                  <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Find Support</Link>
-                </Button>
+                <div className="flex flex-col gap-3 mt-4">
+                  <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full">
+                    <Link to="/donate" onClick={() => setIsMenuOpen(false)}>Donate</Link>
+                  </Button>
+                  <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
+                    <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Find Support</Link>
+                  </Button>
+                </div>
               </div>
             </motion.div>
           )}
@@ -105,7 +120,13 @@ export default function Layout() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div className="md:col-span-2">
               <Link to="/" className="flex items-center gap-2 mb-6">
-                <Heart className="w-6 h-6 text-primary-light" />
+                <div className="w-8 h-8 md:w-10 md:h-10">
+                  <img src="/Logo.png" alt="The Voice of Hope Logo" className="w-full h-full object-contain" onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                  }}/>
+                  <Heart className="w-6 h-6 text-primary-light hidden" />
+                </div>
                 <span className="font-serif text-2xl font-semibold text-white">The Voice of Hope</span>
               </Link>
               <p className="text-stone-400 max-w-md leading-relaxed">

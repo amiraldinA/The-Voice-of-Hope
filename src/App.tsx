@@ -14,6 +14,7 @@ import GetInvolved from './pages/GetInvolved';
 import Contact from './pages/Contact';
 import Stories from './pages/Stories';
 import Events from './pages/Events';
+import Donate from './pages/Donate';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="resources" element={<Resources />} />
           <Route path="get-involved" element={<GetInvolved />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="donate" element={<Donate />} />
         </Route>
       </Routes>
     </Router>

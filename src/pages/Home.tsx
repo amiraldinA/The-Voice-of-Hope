@@ -34,11 +34,14 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button asChild size="lg" className="rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-white w-full sm:w-auto shadow-lg shadow-primary/20">
+            <Button asChild size="lg" className="rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-primary-foreground w-full sm:w-auto shadow-lg shadow-primary/20">
               <Link to="/contact">Find Support</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full px-8 py-6 text-lg border-stone-300 text-stone-700 hover:bg-stone-100 w-full sm:w-auto">
+            <Button asChild variant="outline" size="lg" className="rounded-full px-8 py-6 text-lg border-stone-300 text-stone-700 hover:bg-stone-100 w-full sm:w-auto mt-2 sm:mt-0">
               <Link to="/about">Learn More</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="rounded-full px-8 py-6 text-lg border-primary text-primary hover:bg-primary hover:text-primary-foreground w-full sm:w-auto mt-2 sm:mt-0">
+              <Link to="/donate">Donate</Link>
             </Button>
           </motion.div>
         </div>

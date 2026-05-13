@@ -17,10 +17,22 @@ export default function About() {
 
           <section className="mb-16">
             <h2 className="text-3xl font-serif text-stone-900 mb-6">Our Story & Inspiration</h2>
-            <div className="bg-stone-50 p-8 rounded-3xl border border-stone-100 mb-8">
+            <div className="bg-stone-50 p-8 rounded-3xl border border-stone-100 mb-8 flex flex-col gap-8">
               <p className="text-stone-700 leading-relaxed">
                 Gregg Bentler was one of the beloved voices of the Iowa Hawkeyes. He had a way of walking into a room and making everyone in it feel like they belonged. He was known not just for what he said, but for how he made people feel: seen, valued, and supported without ever needing the spotlight. The Voice of Hope was created to carry that same spirit forward.
               </p>
+              <div className="w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg border border-stone-200">
+                <img 
+                  src="/Gregg.png" 
+                  alt="Gregg Bentler - In Loving Memory" 
+                  className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" 
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    const parent = e.currentTarget.parentElement;
+                    if(parent) parent.style.display = 'none';
+                  }}
+                />
+              </div>
             </div>
           </section>
 
