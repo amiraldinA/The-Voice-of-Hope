@@ -78,7 +78,7 @@ export default function Speakers() {
         viewport={{ once: true }}
         className="bg-primary text-white rounded-3xl p-10 md:p-16 text-center"
       >
-        <h2 className="text-3xl md:text-4xl font-serif mb-6">Bring a Speaker to Your School</h2>
+        <h2 className="text-3xl md:text-4xl font-serif mb-6">Bring a Speaker to Your School, Organization, or Community</h2>
         <p className="text-primary-light max-w-2xl mx-auto mb-10 text-lg">
           Interested in having someone from The Voice of Hope speak at your school, organization, or community event? We'd love to connect.
         </p>

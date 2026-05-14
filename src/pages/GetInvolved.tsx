@@ -18,73 +18,104 @@ export default function GetInvolved() {
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+        {/* Become an Ambassador */}
         <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-stone-900 text-white p-10 md:p-16 rounded-3xl"
+          className="bg-white p-10 rounded-[2.5rem] border border-stone-100 shadow-xl shadow-stone-200/20 flex flex-col h-full border-t-4 border-t-primary"
         >
-          <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
-            <Star className="w-8 h-8 text-primary-light" />
+          <div className="w-14 h-14 bg-black rounded-2xl flex items-center justify-center mb-8 shrink-0 shadow-lg">
+            <Star className="w-7 h-7 text-primary" />
           </div>
-          <h2 className="text-3xl font-serif mb-6">Become an Ambassador</h2>
-          <p className="text-stone-300 leading-relaxed mb-8 text-lg">
+          <h3 className="text-2xl font-serif text-black mb-4">Become an Ambassador</h3>
+          <p className="text-stone-600 mb-8 flex-grow leading-relaxed">
             The Voice of Hope develops student ambassadors and community leaders who help facilitate our spaces and bridge generations.
           </p>
-          <ul className="space-y-4 mb-10">
-            <li className="flex items-center gap-3 text-stone-300">
-              <div className="w-2 h-2 rounded-full bg-primary-light" />
-              Facilitate safe, structured conversations
+          <ul className="space-y-3 mb-10 text-stone-600 text-sm">
+            <li className="flex items-start gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+              <span>Facilitate safe, structured conversations</span>
             </li>
-            <li className="flex items-center gap-3 text-stone-300">
-              <div className="w-2 h-2 rounded-full bg-primary-light" />
-              Develop leadership and active listening skills
-            </li>
-            <li className="flex items-center gap-3 text-stone-300">
-              <div className="w-2 h-2 rounded-full bg-primary-light" />
-              Connect peers to vital resources
+            <li className="flex items-start gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+              <span>Develop leadership and active listening skills</span>
             </li>
           </ul>
-          <Button asChild size="lg" className="rounded-full bg-white text-stone-900 hover:bg-stone-100 w-full sm:w-auto">
-            <Link to="/contact">Apply to be an Ambassador</Link>
-          </Button>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="space-y-8"
-        >
-          <div className="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-                <Users className="w-6 h-6 text-secondary" />
-              </div>
-              <h3 className="text-2xl font-serif text-stone-900">Join a Space</h3>
-            </div>
-            <p className="text-stone-600 mb-6">
-              The simplest way to get involved is to show up. Participate in our in-person or online spaces.
-            </p>
-            <Link to="/programs" className="text-primary font-medium flex items-center gap-2 hover:underline">
-              View upcoming spaces <ArrowRight className="w-4 h-4" />
+          <div className="mt-auto pt-6 border-t border-stone-50">
+            <Link to="/contact" className="text-black font-bold flex items-center gap-2 hover:text-primary transition-colors">
+              Apply Now <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+        </motion.div>
 
-          <div className="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <Heart className="w-6 h-6 text-blue-600" />
-              </div>
-              <h3 className="text-2xl font-serif text-stone-900">Partner With Us</h3>
-            </div>
-            <p className="text-stone-600 mb-6">
-              Are you an organization or school looking to bring The Voice of Hope to your community? Let's talk.
-            </p>
-            <Link to="/contact" className="text-primary font-medium flex items-center gap-2 hover:underline">
-              Reach out to partner <ArrowRight className="w-4 h-4" />
+        {/* Join a Space */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="bg-white p-10 rounded-[2.5rem] border border-stone-100 shadow-xl shadow-stone-200/20 flex flex-col h-full border-t-4 border-t-black"
+        >
+          <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-8 shrink-0 shadow-lg">
+            <Users className="w-7 h-7 text-black" />
+          </div>
+          <h3 className="text-2xl font-serif text-black mb-4">Join a Space</h3>
+          <p className="text-stone-600 mb-8 flex-grow leading-relaxed">
+            The simplest way to get involved is to show up. Participate in our in-person or online spaces, and engage with the community.
+          </p>
+          <div className="mt-auto pt-6 border-t border-stone-50">
+            <Link to="/programs" className="text-black font-bold flex items-center gap-2 hover:text-primary transition-colors">
+              View Spaces <ArrowRight className="w-4 h-4" />
             </Link>
+          </div>
+        </motion.div>
+
+        {/* Partner With Us */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="bg-white p-10 rounded-[2.5rem] border border-stone-100 shadow-xl shadow-stone-200/20 flex flex-col h-full border-t-4 border-t-stone-200"
+        >
+          <div className="w-14 h-14 bg-stone-100 rounded-2xl flex items-center justify-center mb-8 shrink-0 shadow-sm border border-stone-200">
+            <Heart className="w-7 h-7 text-black" />
+          </div>
+          <h3 className="text-2xl font-serif text-black mb-4">Partner With Us</h3>
+          <p className="text-stone-600 mb-8 flex-grow leading-relaxed">
+            Are you an organization or school looking to bring The Voice of Hope to your community? Let's take the next step together.
+          </p>
+          <div className="mt-auto pt-6 border-t border-stone-50">
+            <Link to="/contact" className="text-black font-bold flex items-center gap-2 hover:text-primary transition-colors">
+              Get in Touch <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Official Merchandise Store */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="bg-black text-white p-10 rounded-[2.5rem] shadow-2xl flex flex-col h-full relative overflow-hidden group"
+        >
+          <div className="absolute top-0 right-0 w-48 h-48 bg-primary opacity-10 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110 duration-700" />
+          <div className="flex flex-col gap-4 mb-8 relative z-10">
+            <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shrink-0 border border-white/20">
+              <Star className="w-7 h-7 text-primary" />
+            </div>
+            <h3 className="text-3xl font-serif text-white leading-tight">Official <br />Merchandise</h3>
+          </div>
+          <p className="text-stone-400 mb-8 flex-grow relative z-10 text-lg leading-relaxed">
+            Support The Voice of Hope and spread awareness with our mission-driven apparel. Releases coming soon to our online store.
+          </p>
+          <div className="mt-auto pt-6 relative z-10">
+            <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-primary/20 rounded-full text-xs font-bold text-primary uppercase tracking-widest border border-primary/30">
+              Launching Soon
+            </div>
           </div>
         </motion.div>
       </div>

@@ -4,48 +4,51 @@ import { useState } from 'react';
 import { Button } from './ui/button';
 import { motion, AnimatePresence } from 'motion/react';
 
+import LogoImagePath from '../imgs/Logo.png';
+
 export default function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   const navLinks = [
-    { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'Programs & Spaces', path: '/programs' },
+    { name: 'Programs', path: '/programs' },
     { name: 'Events', path: '/events' },
-    { name: 'Stories of Hope', path: '/stories' },
+    { name: 'Stories', path: '/stories' },
     { name: 'Speakers', path: '/speakers' },
     { name: 'Resources', path: '/resources' },
     { name: 'Get Involved', path: '/get-involved' },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-stone-800 bg-[#FAFAF9]">
+    <div className="min-h-screen flex flex-col font-sans text-black bg-white">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 bg-[#FAFAF9]/90 backdrop-blur-md border-b border-stone-200">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 group">
-              <div className="w-10 h-10 overflow-hidden relative flex items-center justify-center">
-                <img src="/Logo.png" alt="The Voice of Hope Logo" className="w-full h-full object-contain" onError={(e) => {
-                  // Fallback to Heart icon if logo is not uploaded to public yet
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="w-12 h-12 overflow-hidden relative flex items-center justify-center">
+                <img src={LogoImagePath} alt="The Voice of Hope Logo" className="w-full h-full object-contain" onError={(e) => {
                   e.currentTarget.style.display = 'none';
                   e.currentTarget.nextElementSibling?.classList.remove('hidden');
                 }}/>
-                <Heart className="w-6 h-6 text-primary hidden" />
+                <Heart className="w-7 h-7 text-primary hidden" />
               </div>
-              <span className="font-serif text-xl font-semibold text-stone-900">The Voice of Hope</span>
+              <div className="flex flex-col">
+                <span className="font-serif text-xl font-bold text-black leading-tight">The Voice of Hope</span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-medium leading-none">No one faces struggles alone</span>
+              </div>
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden xl:flex items-center gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    location.pathname === link.path ? 'text-primary' : 'text-stone-600'
+                  className={`text-sm font-semibold transition-colors hover:text-primary ${
+                    location.pathname === link.path ? 'text-primary' : 'text-stone-700'
                   }`}
                 >
                   {link.name}
@@ -53,18 +56,18 @@ export default function Layout() {
               ))}
             </nav>  
             {/* Actions Nav */}
-            <nav className="hidden md:flex items-center gap-4">
-              <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full px-6">
+            <nav className="hidden lg:flex items-center gap-4">
+              <Button asChild variant="outline" className="border-black text-black hover:bg-primary hover:border-primary hover:text-black rounded-full px-8 font-semibold transition-all">
                 <Link to="/donate">Donate</Link>
               </Button>
-              <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6">
-                <Link to="/contact">Find Support</Link>
+              <Button asChild className="bg-black hover:bg-primary text-white hover:text-black rounded-full px-8 font-semibold shadow-md transition-all">
+                <Link to="/contact">Support</Link>
               </Button>
             </nav>
 
             {/* Mobile Menu Button */}
             <button
-              className="md:hidden p-2 text-stone-600 hover:text-stone-900"
+              className="lg:hidden p-2 text-black hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -79,28 +82,28 @@ export default function Layout() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden border-t border-stone-200 bg-white overflow-hidden"
+              className="lg:hidden border-t border-stone-200 bg-white overflow-hidden shadow-2xl"
             >
-              <div className="px-4 py-6 flex flex-col gap-4">
+              <div className="px-6 py-10 flex flex-col gap-6">
                 {navLinks.map((link) => (
                   <Link
                     key={link.path}
                     to={link.path}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`text-base font-medium p-2 rounded-md ${
+                    className={`text-lg font-bold tracking-tight py-1 ${
                       location.pathname === link.path
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-stone-600 hover:bg-stone-50'
+                        ? 'text-primary'
+                        : 'text-black'
                     }`}
                   >
                     {link.name}
                   </Link>
                 ))}
-                <div className="flex flex-col gap-3 mt-4">
-                  <Button asChild variant="outline" className="w-full border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full">
+                <div className="flex flex-col gap-4 mt-8">
+                  <Button asChild variant="outline" className="w-full border-black text-black hover:bg-primary hover:border-primary hover:text-black rounded-full h-14 font-bold">
                     <Link to="/donate" onClick={() => setIsMenuOpen(false)}>Donate</Link>
                   </Button>
-                  <Button asChild className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
+                  <Button asChild className="w-full bg-black hover:bg-primary text-white hover:text-black rounded-full h-14 font-bold shadow-lg">
                     <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Find Support</Link>
                   </Button>
                 </div>
@@ -116,47 +119,53 @@ export default function Layout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-300 py-12 md:py-16">
+      <footer className="bg-black text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-16">
             <div className="md:col-span-2">
-              <Link to="/" className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 md:w-10 md:h-10">
-                  <img src="/Logo.png" alt="The Voice of Hope Logo" className="w-full h-full object-contain" onError={(e) => {
+              <Link to="/" className="flex items-center gap-3 mb-8">
+                <div className="w-12 h-12">
+                  <img src={LogoImagePath} alt="The Voice of Hope Logo" className="w-full h-full object-contain brightness-0 invert" onError={(e) => {
                     e.currentTarget.style.display = 'none';
                     e.currentTarget.nextElementSibling?.classList.remove('hidden');
                   }}/>
-                  <Heart className="w-6 h-6 text-primary-light hidden" />
+                  <Heart className="w-8 h-8 text-primary hidden" />
                 </div>
-                <span className="font-serif text-2xl font-semibold text-white">The Voice of Hope</span>
+                <div className="flex flex-col">
+                  <span className="font-serif text-3xl font-bold text-white tracking-tight leading-none">The Voice of Hope</span>
+                  <span className="text-xs uppercase tracking-[0.3em] text-primary font-bold mt-1">Mental Health Alliance</span>
+                </div>
               </Link>
-              <p className="text-stone-400 max-w-md leading-relaxed">
+              <p className="text-stone-400 max-w-md leading-relaxed text-lg">
                 Creating safe, structured spaces where people at every stage of life can speak openly, feel truly heard, and be connected to the support they need.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-white mb-4 tracking-wider uppercase text-sm">Quick Links</h3>
-              <ul className="space-y-3">
-                <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
-                <li><Link to="/programs" className="hover:text-white transition-colors">Programs & Spaces</Link></li>
-                <li><Link to="/resources" className="hover:text-white transition-colors">Resources</Link></li>
-                <li><Link to="/get-involved" className="hover:text-white transition-colors">Get Involved</Link></li>
+              <h3 className="font-bold text-white mb-6 uppercase tracking-widest text-xs border-l-2 border-primary pl-3">Navigation</h3>
+              <ul className="space-y-4 text-stone-400 font-medium">
+                <li><Link to="/about" className="hover:text-primary transition-colors">Our Mission</Link></li>
+                <li><Link to="/programs" className="hover:text-primary transition-colors">Find a Space</Link></li>
+                <li><Link to="/speakers" className="hover:text-primary transition-colors">Request a Speaker</Link></li>
+                <li><Link to="/donate" className="hover:text-primary transition-colors">Support Our Work</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold text-white mb-4 tracking-wider uppercase text-sm">Connect</h3>
-              <ul className="space-y-3">
-                <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-                <li className="text-stone-400">Iowa City, IA</li>
+              <h3 className="font-bold text-white mb-6 uppercase tracking-widest text-xs border-l-2 border-primary pl-3">Contact</h3>
+              <ul className="space-y-4 text-stone-400 font-medium">
+                <li><Link to="/contact" className="hover:text-primary transition-colors">Get in Touch</Link></li>
+                <li className="flex items-center gap-2">
+                  <span className="text-white">Location</span> 
+                  <span>Iowa City, IA</span>
+                </li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-stone-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-stone-500">
-              © {new Date().getFullYear()} The Voice of Hope. All rights reserved.
+          <div className="border-t border-white/10 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-sm text-stone-500 font-medium uppercase tracking-tighter">
+              © {new Date().getFullYear()} The Voice of Hope. Built with intention.
             </p>
-            <p className="text-sm text-stone-500">
-              No one should have to face their struggles alone.
+            <p className="text-xs text-stone-500 max-w-sm text-center md:text-right italic">
+              "No one faces their struggles alone. Carry the spirit forward."
             </p>
           </div>
         </div>

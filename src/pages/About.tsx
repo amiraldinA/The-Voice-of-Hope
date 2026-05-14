@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
 
+import GreggImagePath from '../imgs/Gregg.png';
+
 export default function About() {
   return (
     <div className="py-20 md:py-32 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,18 +23,21 @@ export default function About() {
               <p className="text-stone-700 leading-relaxed">
                 Gregg Bentler was one of the beloved voices of the Iowa Hawkeyes. He had a way of walking into a room and making everyone in it feel like they belonged. He was known not just for what he said, but for how he made people feel: seen, valued, and supported without ever needing the spotlight. The Voice of Hope was created to carry that same spirit forward.
               </p>
-              <div className="w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-lg border border-stone-200">
+              <figure className="w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-xl border border-stone-200 group relative">
                 <img 
-                  src="/Gregg.png" 
+                  src={GreggImagePath} 
                   alt="Gregg Bentler - In Loving Memory" 
-                  className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" 
+                  className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" 
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                     const parent = e.currentTarget.parentElement;
                     if(parent) parent.style.display = 'none';
                   }}
                 />
-              </div>
+                <div className="absolute inset-x-0 bottom-0 bg-black/60 backdrop-blur-sm p-4 text-white text-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <p className="text-sm font-serif italic">"Making everyone feel like they belonged."</p>
+                </div>
+              </figure>
             </div>
           </section>
 

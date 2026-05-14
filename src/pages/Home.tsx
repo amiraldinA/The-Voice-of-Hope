@@ -7,41 +7,55 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-32 lg:pt-32 lg:pb-48 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent -z-10" />
+      <section className="relative pt-24 pb-32 lg:pt-40 lg:pb-56 overflow-hidden bg-white">
+        {/* Hawkeye background accents */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[500px] bg-primary/5 rounded-[100%] blur-3xl -z-10" />
+        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] -z-10" />
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-5xl md:text-7xl font-serif text-stone-900 tracking-tight max-w-4xl mx-auto leading-tight"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="mb-8 inline-block"
           >
-            You Don't Have to Go Through This Alone.
+            <span className="px-4 py-1.5 rounded-full bg-black text-white text-[10px] uppercase tracking-widest font-bold">
+              The Voice of Hope
+            </span>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="text-6xl md:text-8xl font-serif text-black tracking-tight max-w-5xl mx-auto leading-[1.05] drop-shadow-sm"
+          >
+            You Don't Have To Go Through This <span className="text-primary italic">Alone.</span>
           </motion.h1>
           
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="mt-8 text-xl md:text-2xl text-stone-600 max-w-2xl mx-auto font-light leading-relaxed"
+            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            className="mt-10 text-xl md:text-2xl text-stone-700 max-w-3xl mx-auto font-light leading-relaxed"
           >
-            The Voice of Hope creates spaces where you can be heard, supported, and connected.
+            We create safe, structured spaces where you can be heard, supported, and connected to the help you need.
           </motion.p>
           
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center"
+            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
+            className="mt-14 flex flex-col sm:flex-row gap-5 justify-center items-center"
           >
-            <Button asChild size="lg" className="rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-primary-foreground w-full sm:w-auto shadow-lg shadow-primary/20">
+            <Button asChild size="lg" className="rounded-full px-10 py-7 text-lg bg-black hover:bg-primary text-white hover:text-black w-full sm:w-auto shadow-xl transition-all duration-300">
               <Link to="/contact">Find Support</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full px-8 py-6 text-lg border-stone-300 text-stone-700 hover:bg-stone-100 w-full sm:w-auto mt-2 sm:mt-0">
+            <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-stone-200 text-black hover:bg-stone-50 w-full sm:w-auto mt-2 sm:mt-0 transition-all">
               <Link to="/about">Learn More</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full px-8 py-6 text-lg border-primary text-primary hover:bg-primary hover:text-primary-foreground w-full sm:w-auto mt-2 sm:mt-0">
-              <Link to="/donate">Donate</Link>
+            <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-black text-black hover:bg-primary hover:border-primary hover:text-black w-full sm:w-auto mt-2 sm:mt-0 transition-all font-semibold">
+              <Link to="/donate">Donate Now</Link>
             </Button>
           </motion.div>
         </div>
