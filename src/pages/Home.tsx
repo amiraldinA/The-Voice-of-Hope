@@ -1,200 +1,319 @@
 import { motion } from 'motion/react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
-import { MessageCircleHeart, Users, BookOpen, ArrowRight } from 'lucide-react';
+import {
+  Users,
+  GraduationCap,
+  HeartHandshake,
+  ArrowRight,
+  Calendar,
+  MapPin,
+  ExternalLink,
+} from 'lucide-react';
+import {
+  ORG_NAME,
+  MISSION_PARAGRAPH_2,
+  FACEBOOK_URL,
+  GOLF_OUTING_EVENT_FLYER,
+} from '../lib/org';
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero Section */}
-      <section className="relative pt-24 pb-32 lg:pt-40 lg:pb-56 overflow-hidden bg-white">
-        {/* Hawkeye background accents */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[120%] h-[500px] bg-primary/5 rounded-[100%] blur-3xl -z-10" />
-        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] -z-10" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="mb-8 inline-block"
+      <section className="relative pt-20 pb-24 lg:pt-32 lg:pb-36 bg-white border-b border-stone-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs sm:text-sm font-medium text-stone-500 tracking-wide mb-6">
+            <span>{ORG_NAME}</span>
+            <span className="mx-2.5" aria-hidden="true">·</span>
+            <span>Iowa City, IA</span>
+          </p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="text-4xl sm:text-6xl lg:text-7xl font-serif text-black tracking-tight leading-[1.08] text-balance"
           >
-            <span className="px-4 py-1.5 rounded-full bg-black text-white text-[10px] uppercase tracking-widest font-bold">
-              The Voice of Hope
+            No One Should Face Mental Health Challenges{' '}
+            <span className="italic underline decoration-[#FFCD00] decoration-4 underline-offset-8">
+              Alone.
             </span>
-          </motion.div>
-
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-6xl md:text-8xl font-serif text-black tracking-tight max-w-5xl mx-auto leading-[1.05] drop-shadow-sm"
-          >
-            You Don't Have To Go Through This <span className="text-primary italic">Alone.</span>
           </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mt-10 text-xl md:text-2xl text-stone-700 max-w-3xl mx-auto font-light leading-relaxed"
+            transition={{ duration: 0.6, delay: 0.12, ease: 'easeOut' }}
+            className="mt-8 text-lg sm:text-xl text-stone-700 max-w-3xl mx-auto font-normal leading-relaxed"
           >
-            We create safe, structured spaces where you can be heard, supported, and connected to the help you need.
+            Bringing people together through genuine community networking, mental health education, local gatherings, and scholarships that empower the next generation.
           </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-            className="mt-14 flex flex-col sm:flex-row gap-5 justify-center items-center"
-          >
-            <Button asChild size="lg" className="rounded-full px-10 py-7 text-lg bg-black hover:bg-primary text-white hover:text-black w-full sm:w-auto shadow-xl transition-all duration-300">
-              <Link to="/contact">Find Support</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-stone-200 text-black hover:bg-stone-50 w-full sm:w-auto mt-2 sm:mt-0 transition-all">
-              <Link to="/about">Learn More</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full px-10 py-7 text-lg border-black text-black hover:bg-primary hover:border-primary hover:text-black w-full sm:w-auto mt-2 sm:mt-0 transition-all font-semibold">
-              <Link to="/donate">Donate Now</Link>
-            </Button>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* What We Do Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif text-stone-900">What We Do</h2>
-            <div className="w-24 h-1 bg-secondary/50 mx-auto mt-6 rounded-full" />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-stone-50 transition-colors"
-            >
-              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary">
-                <MessageCircleHeart className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-semibold text-stone-900 mb-4">Safe Conversations</h3>
-              <p className="text-stone-600 leading-relaxed">
-                Structured spaces, both in-person and online, where you can speak openly without judgment and feel truly understood.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-stone-50 transition-colors"
-            >
-              <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 text-secondary">
-                <Users className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-semibold text-stone-900 mb-4">Real Community</h3>
-              <p className="text-stone-600 leading-relaxed">
-                Connect with others who share similar experiences. Build relationships rooted in listening and genuine support.
-              </p>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-stone-50 transition-colors"
-            >
-              <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 text-blue-600">
-                <BookOpen className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-semibold text-stone-900 mb-4">Access to Resources</h3>
-              <p className="text-stone-600 leading-relaxed">
-                Support only matters if people can actually reach it. We connect you to the tools and professional help you need.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why It Matters / Quote */}
-      <section className="py-24 bg-stone-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.22, ease: 'easeOut' }}
+            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <h2 className="text-3xl md:text-4xl font-serif mb-8 text-stone-100">Why It Matters</h2>
-            <blockquote className="text-2xl md:text-3xl font-serif italic font-light leading-relaxed text-stone-300">
-              "No one should have to face their struggles alone. That is why The Voice of Hope exists."
-            </blockquote>
-            <p className="mt-8 text-lg text-stone-400 max-w-2xl mx-auto">
-              We believe everyone deserves a place to be heard, supported, and connected, no matter where they are in life.
-            </p>
+            <Button
+              asChild
+              size="lg"
+              className="rounded-full px-9 h-13 text-base bg-black hover:bg-[#FFCD00] text-white hover:text-black w-full sm:w-auto font-semibold transition-colors whitespace-nowrap"
+            >
+              <Link to="/donate">Support Our Mission</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="rounded-full px-8 h-13 text-base border-stone-300 text-black hover:bg-stone-50 w-full sm:w-auto font-medium transition-colors whitespace-nowrap"
+            >
+              <Link to="/events">Explore Events</Link>
+            </Button>
+            <a
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-black px-4 py-2 transition-colors whitespace-nowrap"
+            >
+              <FacebookIcon className="w-4 h-4" />
+              <span>Join us on Facebook</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+            </a>
           </motion.div>
         </div>
       </section>
 
-      {/* How to Get Involved */}
-      <section className="py-24 bg-[#FAFAF9]">
+      {/* Mission & Next Generation Band */}
+      <section className="py-20 lg:py-24 bg-[#FAFAF9] border-b border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-serif text-stone-900 mb-4">Get Involved</h2>
-              <p className="text-lg text-stone-600 max-w-2xl">
-                There are many ways to be part of our community. Whether you need support or want to offer it, there's a place for you here.
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold text-stone-500 tracking-wide mb-3">
+                Our Mission
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-serif text-black leading-tight text-balance">
+                Building a Network of Connection, Education, and Hope
+              </h2>
+              <div className="w-16 h-1 bg-[#FFCD00] mt-6" />
+            </div>
+
+            <div className="lg:col-span-7 space-y-6 text-stone-700 text-lg leading-relaxed">
+              <p>
+                {ORG_NAME} is dedicated to supporting mental health and well-being through community connection, education, and service to those in need—rooted in the belief that no one should face mental health challenges alone.
+              </p>
+              <p>{MISSION_PARAGRAPH_2}</p>
+              <div className="pt-2">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:underline underline-offset-4"
+                >
+                  Read our full mission and tribute to Gregg Bentler
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Three Core Pillars — Emphasizing Networking & Connections */}
+      <section className="py-20 lg:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-16">
+            <p className="text-xs font-semibold text-stone-500 tracking-wide mb-3">
+              How We Serve
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-serif text-black leading-tight">
+              Connection Is the Heart of What We Do
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div className="flex flex-col border-t border-stone-200 pt-8">
+              <div className="w-11 h-11 rounded-xl bg-black text-[#FFCD00] flex items-center justify-center mb-6">
+                <Users className="w-5 h-5" />
+              </div>
+              <h3 className="text-2xl font-serif text-black mb-3">
+                01. Networking &amp; Community Connection
+              </h3>
+              <p className="text-stone-600 leading-relaxed flex-grow">
+                We bring together neighbors, families, students, and local leaders through meaningful events and community networks where everyone feels seen, valued, and connected.
               </p>
             </div>
-            <Button asChild variant="ghost" className="text-primary hover:text-primary/80 hover:bg-primary/5">
-              <Link to="/get-involved" className="flex items-center gap-2">
-                View all opportunities <ArrowRight className="w-4 h-4" />
+
+            <div className="flex flex-col border-t border-stone-200 pt-8">
+              <div className="w-11 h-11 rounded-xl bg-[#FFCD00] text-black flex items-center justify-center mb-6">
+                <HeartHandshake className="w-5 h-5" />
+              </div>
+              <h3 className="text-2xl font-serif text-black mb-3">
+                02. Education &amp; Service
+              </h3>
+              <p className="text-stone-600 leading-relaxed flex-grow">
+                We expand awareness of mental health well-being and connect individuals and families to trusted local counselors, crisis lifelines, and community support services.
+              </p>
+            </div>
+
+            <div className="flex flex-col border-t border-stone-200 pt-8">
+              <div className="w-11 h-11 rounded-xl bg-stone-100 text-black border border-stone-200 flex items-center justify-center mb-6">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <h3 className="text-2xl font-serif text-black mb-3">
+                03. Next-Generation Scholarships
+              </h3>
+              <p className="text-stone-600 leading-relaxed flex-grow">
+                We invest directly in students impacted by mental health challenges and those pursuing careers in mental health, counseling, social work, and healing professions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Event Highlight — The Gregg Bentler Memorial Golf Outing */}
+      <section className="py-20 lg:py-24 bg-black text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold text-[#FFCD00] tracking-wide mb-3">
+                Past Event Highlight · October 2, 2026
+              </p>
+              <h2 className="text-3xl sm:text-5xl font-serif text-white leading-tight mb-6 text-balance">
+                The Gregg Bentler Memorial Golf Outing
+              </h2>
+              <p className="text-stone-300 text-lg leading-relaxed mb-8 max-w-2xl">
+                Our community gathered at Brown Deer Golf Club in Coralville for a 4-person scramble, silent auction, and awards ceremony honoring Gregg Bentler and raising scholarship and support funds for {ORG_NAME}.
+              </p>
+
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-stone-300 mb-10">
+                <span className="inline-flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-[#FFCD00]" />
+                  October 2, 2026
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#FFCD00]" />
+                  Brown Deer Golf Club, Coralville, IA
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-full px-8 h-12 bg-[#FFCD00] hover:bg-white text-black font-semibold transition-colors whitespace-nowrap"
+                >
+                  <Link to="/events">View Event &amp; Sponsorship Details</Link>
+                </Button>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-stone-300 hover:text-[#FFCD00] px-3 py-2 transition-colors whitespace-nowrap"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                  Follow for Future Event Updates
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Link
+                to="/events"
+                className="block rounded-2xl overflow-hidden border border-white/15 bg-stone-900 group"
+              >
+                <img
+                  src={GOLF_OUTING_EVENT_FLYER}
+                  alt="The Gregg Bentler Memorial Golf Outing flyer — October 2, 2026 at Brown Deer Golf Club"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
               </Link>
-            </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ways to Connect & Get Involved */}
+      <section className="py-20 lg:py-24 bg-[#FAFAF9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div>
+              <p className="text-xs font-semibold text-stone-500 tracking-wide mb-3">
+                Get Connected
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-serif text-black">
+                Grow the Network With Us
+              </h2>
+            </div>
+            <Link
+              to="/get-involved"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              All ways to get involved
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Attend a Space",
-                desc: "Join one of our in-person or online structured conversations.",
-                link: "/programs",
-                action: "Find a Space"
-              },
-              {
-                title: "Become an Ambassador",
-                desc: "Help facilitate spaces and build a culture of support in your community.",
-                link: "/get-involved",
-                action: "Apply Now"
-              },
-              {
-                title: "Bring Us to You",
-                desc: "Host a speaker or start a conversation space at your school or organization.",
-                link: "/speakers",
-                action: "Learn More"
-              }
-            ].map((item, i) => (
-              <motion.div 
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 rounded-2xl border border-stone-200 flex flex-col">
+              <h3 className="text-2xl font-serif text-black mb-3">
+                Join Us at Our Events
+              </h3>
+              <p className="text-stone-600 leading-relaxed mb-8 flex-grow">
+                Show up, meet others who care about mental health well-being, and build lasting connections at our community gatherings and golf outings.
+              </p>
+              <Link
+                to="/events"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:underline underline-offset-4"
               >
-                <h3 className="text-2xl font-serif text-stone-900 mb-4">{item.title}</h3>
-                <p className="text-stone-600 mb-8 flex-grow">{item.desc}</p>
-                <Button asChild variant="outline" className="w-full rounded-full border-stone-200 hover:bg-stone-50">
-                  <Link to={item.link}>{item.action}</Link>
-                </Button>
-              </motion.div>
-            ))}
+                Explore Events <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="bg-white p-8 rounded-2xl border border-stone-200 flex flex-col">
+              <h3 className="text-2xl font-serif text-black mb-3">
+                Connect on Facebook
+              </h3>
+              <p className="text-stone-600 leading-relaxed mb-8 flex-grow">
+                Follow our official nonprofit page to network with community members, hear event announcements, and share encouragement.
+              </p>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:underline underline-offset-4"
+              >
+                Visit Facebook Page <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="bg-white p-8 rounded-2xl border border-stone-200 flex flex-col">
+              <h3 className="text-2xl font-serif text-black mb-3">
+                Fund Student Scholarships
+              </h3>
+              <p className="text-stone-600 leading-relaxed mb-8 flex-grow">
+                Contribute directly via Venmo to support community mental health initiatives and scholarships for the next generation of healers.
+              </p>
+              <Link
+                to="/donate"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:underline underline-offset-4"
+              >
+                Donate via Venmo <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
